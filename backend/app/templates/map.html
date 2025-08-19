@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Карта{% endblock %}
+{% block content %}
+<h1>Карта точек</h1>
+<p>Демо: список POI и погода по клику.</p>
+<div id="poiList" class="card"></div>
+<script>
+async function loadPOI(){
+  const resp = await fetch('/api/poi/');
+  const data = await resp.json();
+  const el = document.getElementById('poiList');
+  el.innerHTML = '';
+  data.forEach(p => {
+    const item = document.createElement('div');
+    item.className = 'poi';
+    item.innerHTML = `<strong>${p.name}</strong> — ${p.category} [${p.latitude.toFixed(3)}, ${p.longitude.toFixed(3)}] <button>Погода</button>`;
+    item.querySelector('button').addEventListener('click', async () => {
+      const wr = await fetch(`/api/weather/?lat=${p.latitude}&lon=${p.longitude}`);
+      const w = await wr.json();
+      alert('Температура сейчас: ' + (w.current_weather?.temperature ?? 'нет данных') + '°C');
+    });
+    el.appendChild(item);
+  });
+}
+loadPOI();
+</script>
+{% endblock %}
+

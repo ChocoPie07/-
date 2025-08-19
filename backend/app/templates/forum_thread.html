@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Тема{% endblock %}
+{% block content %}
+<h1>{{ thread.title }}</h1>
+<div class="card">
+    {% for p in posts %}
+    <div class="post"><p>{{ p.content }}</p><small>{{ p.created_at }}</small></div>
+    {% else %}
+    <p>Сообщений пока нет.</p>
+    {% endfor %}
+    </div>
+<form method="post" action="/forum/threads/{{ thread.id }}/posts" class="card">
+    <label>Сообщение
+        <textarea name="content" required></textarea>
+    </label>
+    <button type="submit">Отправить</button>
+    <p class="muted">Требуется вход</p>
+    </form>
+{% endblock %}
+

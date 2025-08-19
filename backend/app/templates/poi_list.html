@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Точки интереса{% endblock %}
+{% block content %}
+<h1>Точки интереса</h1>
+<div id="pois" class="card"></div>
+<script>
+async function load(){
+  const res = await fetch('/api/poi/');
+  const data = await res.json();
+  const el = document.getElementById('pois');
+  el.innerHTML = data.map(p => `<div><strong>${p.name}</strong> — ${p.category}</div>`).join('');
+}
+load();
+</script>
+{% endblock %}
+

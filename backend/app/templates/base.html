@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}KBR Travel Planner{% endblock %}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <header class="container">
+        <nav class="nav">
+            <a href="/" class="logo">KBR</a>
+            <a href="/itineraries">Маршруты</a>
+            <a href="/map">Карта</a>
+            <a href="/forum/">Форум</a>
+            <span class="spacer"></span>
+            {% if user %}
+                <span>Привет, {{ user.display_name }}!</span>
+                <a href="/logout">Выход</a>
+            {% else %}
+                <a href="/login">Вход</a>
+                <a href="/register">Регистрация</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="container muted">
+        <small>© KBR Travel Planner MVP</small>
+    </footer>
+</body>
+</html>
+
