@@ -1,0 +1,25 @@
+{
+  "name": "cafe-website",
+  "version": "1.0.0",
+  "description": "Минималистичный сайт кафе: меню и оформление доставки",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js"
+  },
+  "keywords": [
+    "cafe",
+    "delivery",
+    "menu",
+    "express",
+    "vanilla-js"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

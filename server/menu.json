@@ -1,0 +1,42 @@
+[
+  {
+    "id": "capuccino",
+    "name": "Капучино",
+    "description": "Эспрессо с молочной пеной",
+    "price": 180,
+    "image": "/images/cappuccino.jpg",
+    "category": "Кофе"
+  },
+  {
+    "id": "latte",
+    "name": "Латте",
+    "description": "Мягкий кофейный напиток с молоком",
+    "price": 190,
+    "image": "/images/latte.jpg",
+    "category": "Кофе"
+  },
+  {
+    "id": "americano",
+    "name": "Американо",
+    "description": "Классический черный кофе",
+    "price": 150,
+    "image": "/images/americano.jpg",
+    "category": "Кофе"
+  },
+  {
+    "id": "cheesecake",
+    "name": "Чизкейк",
+    "description": "Классический ванильный",
+    "price": 240,
+    "image": "/images/cheesecake.jpg",
+    "category": "Десерты"
+  },
+  {
+    "id": "croissant",
+    "name": "Круассан",
+    "description": "Сливочный, свежевыпеченный",
+    "price": 120,
+    "image": "/images/croissant.jpg",
+    "category": "Десерты"
+  }
+]
