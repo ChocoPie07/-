@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Кафе — Доставка и Меню</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="container">
+    <div class="brand">Кафе</div>
+    <nav class="nav">
+      <a href="#menu">Меню</a>
+      <a href="#cart">Корзина</a>
+      <a href="#checkout">Доставка</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="hero" class="hero">
+      <h1>Минималистично. Вкусно. Быстро.</h1>
+      <p>Посмотрите меню и оформите доставку за пару минут.</p>
+    </section>
+
+    <section id="menu" class="menu">
+      <h2>Меню</h2>
+      <div id="menuGrid" class="grid"></div>
+    </section>
+
+    <section id="cart" class="cart">
+      <h2>Корзина</h2>
+      <div id="cartItems" class="cart-items empty">Корзина пуста</div>
+      <div class="cart-summary">
+        <div class="total">
+          Итого: <span id="cartTotal">0₽</span>
+        </div>
+        <button id="goCheckout" class="btn" disabled>Перейти к доставке</button>
+      </div>
+    </section>
+
+    <section id="checkout" class="checkout">
+      <h2>Доставка</h2>
+      <form id="checkoutForm" class="form">
+        <div class="row">
+          <label>Имя
+            <input type="text" name="name" placeholder="Ваше имя" required />
+          </label>
+          <label>Телефон
+            <input type="tel" name="phone" placeholder="+7" required />
+          </label>
+        </div>
+        <label>Адрес доставки
+          <input type="text" name="address" placeholder="Город, улица, дом, кв" required />
+        </label>
+        <label>Комментарий (необязательно)
+          <textarea name="comment" rows="3" placeholder="Пожелания к заказу"></textarea>
+        </label>
+        <button class="btn primary" type="submit">Оформить заказ</button>
+        <div id="orderStatus" class="status" role="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <div>© <span id="year"></span> Кафе. Доставка по городу.</div>
+  </footer>
+
+  <script src="/main.js" type="module"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  
+</body>
+</html>
