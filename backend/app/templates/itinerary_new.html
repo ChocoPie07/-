@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Новый маршрут{% endblock %}
+{% block content %}
+<h1>Новый маршрут</h1>
+<form id="itineraryForm" class="card">
+    <label>Название
+        <input name="title" required />
+    </label>
+    <label>Описание
+        <textarea name="description"></textarea>
+    </label>
+    <label>Длительность (дней)
+        <input type="number" name="duration_days" value="1" min="1" />
+    </label>
+    <label>Остановки (по порядку)</label>
+    <div>
+        {% for poi in pois %}
+        <label class="inline">
+            <input type="checkbox" name="stop_poi_ids" value="{{ poi.id }}" /> {{ poi.name }}
+        </label>
+        {% endfor %}
+    </div>
+    <button type="submit">Создать</button>
+</form>
+<script>
+const form = document.getElementById('itineraryForm');
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const payload = {
+        title: data.get('title'),
+        description: data.get('description') || '',
+        duration_days: parseInt(data.get('duration_days') || '1'),
+        stop_poi_ids: [...data.getAll('stop_poi_ids')].map(x => parseInt(x))
+    };
+    const resp = await fetch('/itineraries', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+    if (resp.redirected) {
+        window.location = resp.url;
+    } else if (resp.ok) {
+        window.location = '/itineraries';
+    } else {
+        alert('Ошибка при создании маршрута');
+    }
+});
+</script>
+{% endblock %}
+

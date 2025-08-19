@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Маршрут{% endblock %}
+{% block content %}
+<h1>{{ itinerary.title }}</h1>
+<p>{{ itinerary.description }}</p>
+<ol>
+    {% for stop in stops %}
+    <li>День {{ stop.day_index }} — {{ stop.poi.name }}</li>
+    {% endfor %}
+{% endblock %}
+

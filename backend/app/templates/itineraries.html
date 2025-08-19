@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Маршруты{% endblock %}
+{% block content %}
+<h1>Маршруты</h1>
+<p><a href="/itineraries/new">Создать маршрут</a></p>
+<div class="grid">
+    {% for it in itineraries %}
+    <div class="card">
+        <h3><a href="/itineraries/{{ it.id }}">{{ it.title }}</a></h3>
+        <p>{{ it.description }}</p>
+        <small>D{{ it.duration_days }}</small>
+    </div>
+    {% else %}
+    <p>Пока нет маршрутов.</p>
+    {% endfor %}
+{% endblock %}
+
