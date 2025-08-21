@@ -1,0 +1,38 @@
+{
+  "title": "Пример: Основы общего знания",
+  "description": "Демонстрационный файл теста для загрузки.",
+  "passThreshold": 0.6,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "text": "Какой океан самый большой?",
+      "choices": [
+        { "text": "Тихий", "isCorrect": true },
+        { "text": "Атлантический", "isCorrect": false },
+        { "text": "Индийский", "isCorrect": false }
+      ],
+      "explanation": "Тихий океан — крупнейший по площади."
+    },
+    {
+      "id": "q2",
+      "type": "multiple",
+      "text": "Выберите простые числа",
+      "choices": [
+        { "text": "2", "isCorrect": true },
+        { "text": "3", "isCorrect": true },
+        { "text": "4", "isCorrect": false },
+        { "text": "5", "isCorrect": true }
+      ],
+      "explanation": "Простые числа имеют ровно два натуральных делителя: 1 и само число."
+    },
+    {
+      "id": "q3",
+      "type": "text",
+      "text": "Столица Италии?",
+      "correctAnswers": ["рим", "rome"],
+      "explanation": "Правильный ответ — Рим."
+    }
+  ]
+}
+
